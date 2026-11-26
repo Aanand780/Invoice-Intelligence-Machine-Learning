@@ -17,7 +17,8 @@ FEATURES = [
     "total_item_quantity",
     "total_item_dollars",
     "days_po_to_invoice",
-    "days_to_pay"
+    "days_to_pay",
+    "avg_receiving_delay"
 ]
 
 TARGET = "flag_invoice"

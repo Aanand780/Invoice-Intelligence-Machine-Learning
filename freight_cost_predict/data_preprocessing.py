@@ -18,7 +18,7 @@ def load_invoice_data(db_path: str) -> pd.DataFrame:
 # Select input features and target variable
 def prepare_features(df: pd.DataFrame):
 
-    X = df[["Dollars"]]
+    X = df[["Dollars", "Quantity"]]
     # Keep the target one-dimensional for scikit-learn estimators.
     y = df["Freight"]
 

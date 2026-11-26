@@ -12,13 +12,14 @@ from model_evaluation import (
 
 
 def main():
-    # Database file path
-    db_path = r"D:\Invoice Intelligence Machine Learning\data\inventory.db"
-    model_dir = Path("models")
-    model_dir.mkdir(exist_ok=True)
+    # Resolve paths relative to project root regardless of working directory
+    project_root = Path(__file__).resolve().parent.parent
+    db_path = project_root / "data" / "inventory.db"
+    model_dir = project_root / "models"
+    model_dir.mkdir(parents=True, exist_ok=True)
 
     # Load and prepare dataset
-    df = load_invoice_data(db_path)
+    df = load_invoice_data(str(db_path))
     X, y = prepare_features(df)
     X_train, X_test, y_train, y_test = split_data(X, y)
 

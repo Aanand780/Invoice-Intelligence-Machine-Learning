@@ -84,7 +84,7 @@ def split_data(df, features, target):
     y = df[target]
 
     return train_test_split(
-        X, y, test_size=0.2, random_state=42
+        X, y, test_size=0.2, random_state=42, stratify=y
     )
 
 
